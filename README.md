@@ -76,19 +76,24 @@ lamparray-kbd wave purple cyan --dir left --speed 0.5
 lamparray-kbd wave red orange yellow --dir diag --scale 1.5
 lamparray-kbd rainbow --dir out         # radial rainbow ripple from center
 lamparray-kbd breathe purple cyan       # smooth breathing glow
-lamparray-kbd cycle                     # smooth whole-keyboard colour cycle
-lamparray-kbd sparkle 050520 cyan white # twinkling keys over a base colour
+lamparray-kbd cycle                     # smooth whole-device colour cycle
+lamparray-kbd sparkle 050520 cyan white # twinkling lamps over a base colour
 lamparray-kbd stop                      # stop running animation
 lamparray-kbd off
 lamparray-kbd auto                      # firmware effects again (Fn key usually cycles them)
 lamparray-kbd -d 05af:666a solid red    # pick a device when several are present
+lamparray-kbd -d all wave purple cyan   # animate all LampArray devices in sync
+lamparray-kbd -d 0d62:a21a wave purple cyan --dir chase  # chase around a light bar / ring
 ```
 
-Animation options: `--dir` (`right`, `left`, `up`, `down`, `diag`, `diag-left`, `out`, `in`),
-`--speed` (cycles/sec), `--scale` (wave density across keyboard), `--fps` (capped by device
-`MinUpdateInterval`), `--fg` (run in foreground instead of backgrounding). `breathe` also accepts
-`--min PCT` and `sparkle` accepts `--density`. Switching to any other command automatically stops
-the running animation for that device.
+Animation options: `--dir` (`right`, `left`, `up`, `down`, `diag`, `diag-left`, `out`, `in`,
+`chase`, `chase-rev`), `--speed` (cycles/sec), `--scale` (wave density across device), `--fps`
+(capped by device `MinUpdateInterval`), `--fg` (run in foreground instead of backgrounding).
+`breathe` also accepts `--min PCT` and `sparkle` accepts `--density`. Switching to any other command
+automatically stops the running animation for that device. `-d` accepts a device ID from `list`
+(including `:N` suffixes when one USB device exposes multiple LampArray interfaces), comma-separated
+IDs, `/dev/hidrawN`, or `all`; animations on multiple devices share the system monotonic clock so
+their phases stay synchronized.
 
 Colours: `rrggbb`, `rgb`, or `red green blue white warmwhite coolwhite cyan magenta yellow orange purple pink teal off`.
 Key names: `a`–`z`, `0`–`9`, `f1`–`f24`, `esc space enter tab backspace lctrl lshift lalt lmeta
